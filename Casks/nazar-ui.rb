@@ -2,8 +2,8 @@
 # `scripts/release.sh casks` from packaging/homebrew/nazar-ui.rb.in in the
 # nazar repository; edit the template, not the rendered cask.
 cask "nazar-ui" do
-  version "0.1.8"
-  sha256 "fbad36b6920aa15ef6460abde864c263e2dca112652d3ea66bd4f0fdd34c1d42"
+  version "0.1.9"
+  sha256 "66fe3ef048708851218a879add92d1ab57beabac5bb43ac8ce29713ba6168d9c"
 
   url "https://github.com/atas/nazar/releases/download/v#{version}/nazar-ui-#{version}.zip"
   name "Nazar UI"
