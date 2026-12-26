@@ -5,19 +5,19 @@
 class NazarLinux < Formula
   desc "SSH agent with TPM keys and per-key caller rules (Linux preview)"
   homepage "https://github.com/atas/nazar"
-  version "0.1.9"
+  version "0.1.10"
   license "Apache-2.0"
 
   depends_on :linux
 
   on_intel do
-    url "https://github.com/atas/nazar/releases/download/v0.1.9/nazar-0.1.9-linux-amd64.tar.gz"
-    sha256 "c93ac301333d7e55a1eac0d5078b8f1b1db07c8a270de797955b5402efb5e093"
+    url "https://github.com/atas/nazar/releases/download/v0.1.10/nazar-0.1.10-linux-amd64.tar.gz"
+    sha256 "a6cb8aba2411bbc4bc990cb2267a427251c6580f35e01636789777ee6195bebd"
   end
 
   on_arm do
-    url "https://github.com/atas/nazar/releases/download/v0.1.9/nazar-0.1.9-linux-arm64.tar.gz"
-    sha256 "7c3a5968e0bf44db18d292ecb66e68f97906e2427cfba3b4cd43025dbebcf22d"
+    url "https://github.com/atas/nazar/releases/download/v0.1.10/nazar-0.1.10-linux-arm64.tar.gz"
+    sha256 "fde6fbb14fbdb5570a509cd7d2a97610ca4e9a5a1ad35a9c6d67eb53a74f41d1"
   end
 
   def install
@@ -26,19 +26,24 @@ class NazarLinux < Formula
     bin.install_symlink "nazar" => "git-credential-nazar"
   end
 
-  # A formula can't run sudo or start a user service, so these are the
-  # user's to run.
+  # A formula can't run sudo or start a service, so these are the user's to
+  # run. nazar-agent runs as its own system user, so the sudo line is also
+  # the upgrade; `nazar install --no-links` is once per user.
   def caveats
     <<~EOS
       nazar on Linux is a preview: not yet verified on real hardware.
 
-      Run this once, then log out and back in:
+      Run this after this install and after every upgrade:
         sudo #{opt_bin}/nazar install --system
       It runs that file as root. Homebrew checked the tarball's sha256, so run it now; if a
       program prints that line later, check the file against the release's SHA256SUMS first.
 
-      Run this after this install and after every upgrade:
+      Then run this once, as yourself:
         nazar install --no-links
+
+      Coming from 0.1.6, stop the old agent before the sudo line, and read the steps:
+        systemctl --user disable --now nazar-agent.service
+        https://github.com/atas/nazar/blob/main/docs/CLI.md#linux
 
       Point ssh at the agent (~/.ssh/config):
         IdentityAgent ~/.nazar/run/agent.sock
