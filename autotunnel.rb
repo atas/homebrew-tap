@@ -5,21 +5,21 @@
 class Autotunnel < Formula
   desc "On-demand Kubernetes port forwarding proxy"
   homepage "https://github.com/atas/autotunnel"
-  version "0.0.14"
+  version "0.0.15"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/atas/autotunnel/releases/download/v0.0.14/autotunnel_0.0.14_darwin_amd64.tar.gz"
-      sha256 "ca0129067142c337abdf4e36e8a687165423096ea1672cdb280feb86b1d02eb2"
+      url "https://github.com/atas/autotunnel/releases/download/v0.0.15/autotunnel_0.0.15_darwin_amd64.tar.gz"
+      sha256 "338af04ca250539155cfe71d1ba46593d417740956317599a4c866bf98637fbb"
 
       define_method(:install) do
         bin.install "autotunnel"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/atas/autotunnel/releases/download/v0.0.14/autotunnel_0.0.14_darwin_arm64.tar.gz"
-      sha256 "7f5e1f66bd5e11eb75b35de773d2af2b5edf4d5d937ae3c3f97a3f2d907e303a"
+      url "https://github.com/atas/autotunnel/releases/download/v0.0.15/autotunnel_0.0.15_darwin_arm64.tar.gz"
+      sha256 "c792432e69c935ef2e4070d8c78afdd7309712769ea62eb1ab0f9aea1df2febe"
 
       define_method(:install) do
         bin.install "autotunnel"
@@ -29,15 +29,15 @@ class Autotunnel < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/atas/autotunnel/releases/download/v0.0.14/autotunnel_0.0.14_linux_amd64.tar.gz"
-      sha256 "614695fa3688672d5a86507229f5a430202d8ae052dd154332ba7131d7cf59a8"
+      url "https://github.com/atas/autotunnel/releases/download/v0.0.15/autotunnel_0.0.15_linux_amd64.tar.gz"
+      sha256 "a1f785feac708ea955dd670752ae3369fc9e295b3a25513f5d35437e8583dd5c"
       define_method(:install) do
         bin.install "autotunnel"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/atas/autotunnel/releases/download/v0.0.14/autotunnel_0.0.14_linux_arm64.tar.gz"
-      sha256 "adf0f98cb980516b44ac69bd96aed691b2d938626283e577e1a8bf31bf316c9a"
+      url "https://github.com/atas/autotunnel/releases/download/v0.0.15/autotunnel_0.0.15_linux_arm64.tar.gz"
+      sha256 "627699b2d2ca5872c8503179ba066d3c5081a6682a0172837a63a16bc2901cf5"
       define_method(:install) do
         bin.install "autotunnel"
       end
