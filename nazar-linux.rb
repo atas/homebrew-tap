@@ -5,19 +5,19 @@
 class NazarLinux < Formula
   desc "SSH agent with TPM keys and per-key caller rules (Linux preview)"
   homepage "https://github.com/atas/nazar"
-  version "0.1.12"
+  version "0.1.14"
   license "Apache-2.0"
 
   depends_on :linux
 
   on_intel do
-    url "https://github.com/atas/nazar/releases/download/v0.1.12/nazar-0.1.12-linux-amd64.tar.gz"
-    sha256 "2ce7c7cd6675c80a9534965ef220d063cf461307871568d57b63a50e7647a3ce"
+    url "https://github.com/atas/nazar/releases/download/v0.1.14/nazar-0.1.14-linux-amd64.tar.gz"
+    sha256 "4bc8a5d0bbb7d90a6be0922457fde5c5cddc32cdc63da528783e506fcc8d6f6e"
   end
 
   on_arm do
-    url "https://github.com/atas/nazar/releases/download/v0.1.12/nazar-0.1.12-linux-arm64.tar.gz"
-    sha256 "e7e032d2669b91ef1f4b602b32ca17930b5a5ca306483f9d110e3e4de4986598"
+    url "https://github.com/atas/nazar/releases/download/v0.1.14/nazar-0.1.14-linux-arm64.tar.gz"
+    sha256 "0fb48c4a261aa67e92be9550e9a57f1b0281ee6eb85abb935138dbd75929d5a3"
   end
 
   def install
